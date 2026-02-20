@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SEO‑Аудит — быстрый отчет</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="container header">
+    <div class="brand">
+      <div class="logo">SEO</div>
+      <div>
+        <div class="title">SEO‑аудит сайта</div>
+        <div class="subtitle">Вставьте URL → получите отчет + выгрузку</div>
+      </div>
+    </div>
+    <a class="ghost" href="https://www.netlify.com/" target="_blank" rel="noreferrer">Deploy на Netlify</a>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Запуск аудита</h2>
+      <div class="grid">
+        <div>
+          <label class="label" for="url">URL сайта</label>
+          <input id="url" class="input" placeholder="https://example.com" />
+          <div class="hint">Поддерживаются http/https. По умолчанию сканируется до 20 страниц сайта.</div>
+        </div>
+
+        <div>
+          <label class="label" for="maxPages">Лимит страниц</label>
+          <input id="maxPages" class="input" type="number" min="1" max="100" value="20" />
+          <div class="hint">Чем больше — тем дольше (и больше данных).</div>
+        </div>
+
+        <div>
+          <label class="label" for="maxLinks">Проверка ссылок</label>
+          <input id="maxLinks" class="input" type="number" min="0" max="300" value="80" />
+          <div class="hint">Сколько внутренних ссылок проверить на 4xx/5xx.</div>
+        </div>
+
+        <div class="actions">
+          <button id="run" class="btn primary">Проверить</button>
+          <button id="demo" class="btn">Пример</button>
+        </div>
+      </div>
+
+      <div id="status" class="status" aria-live="polite"></div>
+    </section>
+
+    <section id="results" class="card hidden">
+      <div class="results-head">
+        <div>
+          <h2 id="reportTitle">Отчет</h2>
+          <div id="reportMeta" class="muted"></div>
+        </div>
+        <div class="download">
+          <button id="downloadHtml" class="btn">Скачать HTML</button>
+          <button id="downloadPdf" class="btn">Скачать PDF</button>
+        </div>
+      </div>
+
+      <div class="scores" id="scores"></div>
+
+      <h3>Ключевые проблемы</h3>
+      <div id="issues"></div>
+
+      <h3>Проверенные страницы</h3>
+      <div class="table-wrap">
+        <table class="table" id="pagesTable">
+          <thead>
+            <tr>
+              <th>URL</th>
+              <th>Код</th>
+              <th>Title</th>
+              <th>Description</th>
+              <th>H1</th>
+              <th>Canonical</th>
+              <th>Viewport</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Что дальше можно улучшить</h2>
+      <ul class="list">
+        <li>Подключить Google PageSpeed Insights API / Lighthouse (Mobile + Desktop) и Core Web Vitals.</li>
+        <li>Скриншоты страниц (через headless браузер) и вставка в PDF.</li>
+        <li>Проверка XML‑sitemap по приоритетам: частота обновления, lastmod, фильтры и мусорные URL.</li>
+        <li>Проверка мета‑тегов OpenGraph/Twitter Cards, hreflang, пагинации и каноникал‑цепочек.</li>
+        <li>Интеграция GA/GSC (по токену) и сравнение с данными краула.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>МVP SEO‑аудита. Можно брендировать под агентство и добавить коммерческое предложение.</span>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

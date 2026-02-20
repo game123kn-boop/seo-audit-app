@@ -1,0 +1,22 @@
+{
+  "name": "seo-audit-service",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo \"Static site — no build step\"",
+    "lint": "node -e \"console.log('No lint configured')\""
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0-rc.12",
+    "fast-xml-parser": "^4.5.0",
+    "pdfkit": "^0.15.0"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^2.8.0",
+    "@types/pdfkit": "^0.13.5",
+    "typescript": "^5.5.4",
+    "@types/node": "^20.14.12"
+  }
+}
